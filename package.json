@@ -1,0 +1,12 @@
+{
+  "name": "wayfood",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Меню кафе WayFood с админкой. Блюда, баннеры и фото хранятся в Vercel Blob.",
+  "dependencies": {
+    "@vercel/blob": "^1.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

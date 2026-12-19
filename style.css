@@ -229,9 +229,9 @@ a.cta{display:inline-flex;align-items:center}
 .install[hidden],.install p[hidden]{display:none}
 
 /* ===== Тёмная тема (как меню ресторана): тёмный фон, крупные фото, золотые акценты ===== */
-:root{--bg:#0f1012;--bg2:#16171a;--srf:#1d1f23;--txt:#f2efe8;--muted:#9c988f;--gold:#f2b134;--gold2:#ffcd5c;--line:rgba(242,177,52,.2);--choco:#f2efe8}
-body{background:radial-gradient(1200px 600px at 50% -200px,#24211a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--txt)}
-.top{background:rgba(15,16,18,.82)}
+:root{--bg:#121212;--bg2:#1a1a1a;--srf:#222222;--txt:#f4f1ea;--muted:#a19d95;--gold:#ffc400;--gold2:#ffd84a;--line:rgba(255,196,0,.2);--choco:#f4f1ea}
+body{background:radial-gradient(1200px 600px at 50% -200px,#2e2a22 0%,var(--bg) 60%) fixed,var(--bg);color:var(--txt)}
+.top{background:rgba(18,18,18,.82)}
 .top::after{opacity:.35}
 .round{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
 .search{background:var(--srf);border-color:var(--line);color:var(--muted)}
@@ -242,9 +242,9 @@ body{background:radial-gradient(1200px 600px at 50% -200px,#24211a 0%,var(--bg) 
 .perks b{color:var(--txt)}
 
 /* разделы: липкая полоса с обводкой, активный — золотой */
-.chips{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:25;padding:10px 16px;background:rgba(15,16,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.chips{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:25;padding:10px 16px;background:rgba(18,18,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .chip{background:transparent;border:1.5px solid rgba(242,239,232,.16);color:#c8c4bb;height:44px;padding:0 18px}
-.chip.on{background:rgba(242,177,52,.12);border-color:var(--gold);color:var(--gold2);box-shadow:none}
+.chip.on{background:rgba(255,196,0,.12);border-color:var(--gold);color:var(--gold2);box-shadow:none}
 .chip small{display:none}
 
 .sec{color:var(--txt);font-size:28px}
@@ -265,19 +265,19 @@ body{background:radial-gradient(1200px 600px at 50% -200px,#24211a 0%,var(--bg) 
 .price .w{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
 .add{width:42px;height:42px;background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-size:24px;font-weight:300;box-shadow:none}
 .qty{background:transparent;border:1.5px solid var(--gold);color:var(--gold2)}
-.qty button{background:rgba(242,177,52,.14)}
-.heart{background:rgba(15,16,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.qty button{background:rgba(255,196,0,.14)}
+.heart{background:rgba(18,18,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .heart svg{stroke:#f2efe8}
-.badge{background:rgba(15,16,18,.6)}
+.badge{background:rgba(18,18,18,.6)}
 .badge.olive{background:var(--gold);color:#141414}
-.pic .out{background:rgba(15,16,18,.8)}
+.pic .out{background:rgba(18,18,18,.8)}
 
 /* конструктор торта */
 .builder{background:var(--srf);border:1px solid var(--line);box-shadow:none}
 .b-head h2,.wval b,.estimate b{color:var(--txt)}
 .opt,.weight,.fill,.two input,.f input,.f textarea{background:var(--bg2);border-color:var(--line);color:var(--txt)}
-.opt.on{border-color:var(--gold);background:rgba(242,177,52,.12)}
-.fill.on{background:rgba(242,177,52,.14);border-color:var(--gold);color:var(--gold2)}
+.opt.on{border-color:var(--gold);background:rgba(255,196,0,.12)}
+.fill.on{background:rgba(255,196,0,.14);border-color:var(--gold);color:var(--gold2)}
 .step{background:var(--srf);color:var(--txt)}
 .steps i.on{background:var(--gold)}
 input[type=range]{accent-color:var(--gold)}
@@ -286,14 +286,14 @@ input[type=range]{accent-color:var(--gold)}
 input[type=date]{color-scheme:dark}
 
 /* главная кнопка — золотая */
-.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414;box-shadow:0 10px 24px rgba(242,177,52,.18)}
+.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414;box-shadow:0 10px 24px rgba(255,196,0,.18)}
 
 .ccard{background:var(--srf);border:1px solid var(--line)}
 .ghost{background:transparent;border-color:var(--line);color:var(--txt)}
 .foot a b{color:var(--gold)}
 
 .bar{background:rgba(33,22,15,.92);border:1px solid var(--line);color:var(--txt)}
-.tabbar{background:rgba(15,16,18,.92);border-top-color:var(--line)}
+.tabbar{background:rgba(18,18,18,.92);border-top-color:var(--line)}
 .tabbar a{color:#8d8a83}
 .tabbar a.on{color:var(--gold)}
 
@@ -302,10 +302,10 @@ input[type=date]{color-scheme:dark}
 .x{background:var(--srf);color:var(--txt)}
 .cart li,.seg{background:var(--srf)}
 .seg button.on{background:var(--gold);color:#141414}
-.pv-in .x{background:rgba(15,16,18,.7)}
+.pv-in .x{background:rgba(18,18,18,.7)}
 
 .install button{background:var(--srf);border-color:var(--line);color:var(--txt)}
 .loading,.none,.empty{color:var(--muted)}
 .burst{color:#141414;background:var(--gold2)}
 .cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414}
-.brand img{height:54px}
+.brand img{height:50px}

@@ -29,7 +29,7 @@ function hero() {
     const cta = it && it.inStock ? `<button class="cta" data-add="${it.id}">Заказать за ${rub(it.price)} →</button>`
       : `<a class="cta" href="${waLink('Здравствуйте! Хочу узнать про «' + s.title + '».')}" target="_blank" rel="noopener">Написать в WhatsApp →</a>`;
     return `<div class="slide"><div class="ph">${s.img ? `<img src="${esc(s.img)}" alt="">` : ''}</div>${s.burst ? `<div class="burst">${esc(s.burst)}</div>` : ''}
-  <div class="tx">${s.label ? `<span class="label">✦ ${esc(s.label)}</span>` : ''}<h1>${esc(s.title)}</h1>${s.text ? `<p>${esc(s.text)}</p>` : ''}${cta}</div></div>`;
+  <div class="tx">${s.label ? `<span class="label">${esc(s.label)}</span>` : ''}<h1>${esc(s.title)}</h1>${s.text ? `<p>${esc(s.text)}</p>` : ''}${cta}</div></div>`;
   }).join('');
   $('dots').innerHTML = SLIDES.length > 1 ? SLIDES.map((_, i) => `<button aria-label="Слайд ${i + 1}" data-i="${i}"></button>`).join('') : '';
   if (SLIDES.length) go(0);
@@ -48,7 +48,7 @@ $('hero').addEventListener('touchend', (e) => { if (tx0 === null) return; const 
 /* chips + grid */
 const count = (c) => c === 'all' ? ITEMS.length : ITEMS.filter((i) => i.cat === c).length;
 function chips() {
-  $('chips').innerHTML = CATS.filter((c) => c.id === 'all' || c.id === cat || count(c.id) > 0).map((c) => `<button class="chip${c.id === cat && !favOnly ? ' on' : ''}" data-c="${c.id}"><span>${c.icon}</span>${c.name} <small>${count(c.id)}</small></button>`).join('');
+  $('chips').innerHTML = CATS.filter((c) => c.id === 'all' || c.id === cat || count(c.id) > 0).map((c) => `<button class="chip${c.id === cat && !favOnly ? ' on' : ''}" data-c="${c.id}">${c.name} <small>${count(c.id)}</small></button>`).join('');
 }
 function ctl(it) {
   if (!it.inStock) return '';
@@ -67,7 +67,7 @@ function render(anim) {
   const t = q.trim().toLowerCase();
   let list = ITEMS.filter((i) => (favOnly ? fav.has(i.id) : cat === 'all' || i.cat === cat) && (!t || i.name.toLowerCase().includes(t)));
   const g = $('grid');
-  g.innerHTML = list.length ? list.map(card).join('') : `<p class="none">${favOnly ? 'Нажмите ♡ на блюде, и оно появится здесь.' : 'Ничего не нашлось.'}</p>`;
+  g.innerHTML = list.length ? list.map(card).join('') : `<p class="none">${favOnly ? 'Нажмите на сердечко у блюда, и оно появится здесь.' : 'Ничего не нашлось.'}</p>`;
   $('secTitle').lastChild.textContent = favOnly ? 'Избранное' : t ? 'Поиск' : (cat === 'all' ? 'Всё меню' : (CATS.find((c) => c.id === cat) || ALL).name);
   if (anim) { g.classList.remove('swap'); void g.offsetWidth; g.classList.add('swap'); }
   g.querySelectorAll('img').forEach((im) => { if (im.complete) im.classList.add('ok'); });
@@ -131,7 +131,7 @@ $('send').onclick = () => {
 
 /* builder */
 let occ = OCC[0][1], fill = FILLS[0][0], w = 6;
-$('occ').innerHTML = OCC.map(([i, n], k) => `<button type="button" class="opt${k ? '' : ' on'}" data-o="${n}"><span>${i}</span>${n}</button>`).join('');
+$('occ').innerHTML = OCC.map(([i, n], k) => `<button type="button" class="opt${k ? '' : ' on'}" data-o="${n}">${n}</button>`).join('');
 $('fills').innerHTML = FILLS.map(([n, c], k) => `<button type="button" class="fill${k ? '' : ' on'}" data-f="${n}"><i style="background:${c}"></i>${n}</button>`).join('');
 const pick = (box, sel, el) => [...box.children].forEach((x) => x.classList.toggle('on', x === el));
 $('occ').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; occ = b.dataset.o; pick($('occ'), 0, b); steps(); };

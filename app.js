@@ -2,10 +2,6 @@
 const WA = '79380012625'; // номер WhatsApp заведения
 const ALL = { id: 'all', name: 'Все', icon: '✦' };
 let CATS = [ALL]; // разделы приходят из админки
-const OCC = [['🌳', 'Пикник'], ['🎉', 'Праздник'], ['💼', 'Корпоратив'], ['🏠', 'Посидеть дома']];
-const FILLS = [['Баранина', '#8b3a2a'], ['Говядина', '#6e2a22'], ['Курица', '#d9a54a'], ['Люля-кебаб', '#b8562e'], ['Ассорти', '#e8893a']];
-const KG = 1900; // средняя цена 1 кг готового шашлыка
-const PER = 0.35; // кг мяса на человека
 
 const $ = (id) => document.getElementById(id);
 const rub = (n) => n.toLocaleString('ru-RU') + ' ₽';
@@ -128,27 +124,6 @@ $('send').onclick = () => {
   const t = ['Здравствуйте! Хочу сделать заказ.', name ? 'Меня зовут: ' + name : null, get === 'pickup' ? 'Заберу сам(а)' : 'Нужна доставка: ' + ($('addr').value.trim() || 'адрес уточню'), '', 'Заказ:', ...lines, '', 'Итого: ' + rub(totals().s), note ? 'Пожелания: ' + note : null, '', 'Спасибо!'].filter((x) => x !== null).join('\n');
   window.open(waLink(t), '_blank');
 };
-
-/* builder */
-let occ = OCC[0][1], fill = FILLS[0][0], w = 6;
-$('occ').innerHTML = OCC.map(([i, n], k) => `<button type="button" class="opt${k ? '' : ' on'}" data-o="${n}">${n}</button>`).join('');
-$('fills').innerHTML = FILLS.map(([n, c], k) => `<button type="button" class="fill${k ? '' : ' on'}" data-f="${n}"><i style="background:${c}"></i>${n}</button>`).join('');
-const pick = (box, sel, el) => [...box.children].forEach((x) => x.classList.toggle('on', x === el));
-$('occ').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; occ = b.dataset.o; pick($('occ'), 0, b); steps(); };
-$('fills').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; fill = b.dataset.f; pick($('fills'), 0, b); steps(); };
-const kg = () => Math.max(1, Math.round(w * PER * 2) / 2);
-function setW(v) { w = Math.min(40, Math.max(2, Math.round(v))); $('wr').value = w; $('wv').textContent = w; $('wp').textContent = `≈ ${String(kg()).replace('.', ',')} кг мяса`; $('est').textContent = 'от ' + rub(Math.round(kg() * KG / 100) * 100); steps(); }
-document.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => setW(w + +b.dataset.w); });
-$('wr').oninput = (e) => setW(+e.target.value);
-$('txt').oninput = steps; $('date').onchange = steps;
-const d0 = new Date(); $('date').min = d0.toISOString().slice(0, 10);
-function steps() { const done = [1, 1, 1, $('txt').value.trim() || $('date').value ? 1 : 0]; [...$('steps').children].forEach((s, i) => s.classList.toggle('on', !!done[i])); }
-$('bSend').onclick = () => {
-  const dt = $('date').value ? new Date($('date').value).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : 'уточню';
-  const t = ['Здравствуйте! Хочу заказать шашлык на компанию.', 'Повод: ' + occ, 'Гостей: ' + w + ' (≈ ' + String(kg()).replace('.', ',') + ' кг мяса)', 'Мясо: ' + fill, 'Пожелания: ' + ($('txt').value.trim() || 'нет'), 'Дата: ' + dt, 'Ориентир по цене: ' + $('est').textContent, '', 'Подскажите, пожалуйста, точную стоимость. Спасибо!'].join('\n');
-  window.open(waLink(t), '_blank');
-};
-setW(6);
 
 /* tabbar */
 $('tabbar').onclick = (e) => {

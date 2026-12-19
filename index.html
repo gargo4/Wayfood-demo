@@ -48,43 +48,15 @@
   </section>
 
   <section class="perks" aria-label="Почему мы">
-    <div><b>На углях</b><span>жарим при вас, без заготовок</span></div>
-    <div><b>Без переписки</b><span>заказ сразу в WhatsApp</span></div>
-    <div><b>Доставка</b><span>горячим, за 40–60 минут</span></div>
+    <div><b>Свежее</b><span>готовим после заказа</span></div>
+    <div><b>Без звонков</b><span>заказ сразу в WhatsApp</span></div>
+    <div><b>С собой</b><span>самовывоз и доставка</span></div>
   </section>
 
   <nav class="chips" id="chips" aria-label="Разделы"></nav>
 
   <h2 class="sec" id="secTitle"><span>Всё меню</span></h2>
   <section class="grid" id="grid" aria-live="polite"><p class="loading">Загружаем меню…</p></section>
-
-  <section class="builder" id="builder" aria-labelledby="bTitle">
-    <div class="b-head">
-      <span class="label">Заказ на компанию</span>
-      <h2 id="bTitle">Шашлык на компанию</h2>
-      <p>Укажите, сколько вас и какое мясо любите — посчитаем вес и цену. Ответим в WhatsApp.</p>
-    </div>
-    <div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i></div>
-
-    <div class="field"><span class="lbl">1. Повод</span>
-      <div class="opts" id="occ"></div></div>
-    <div class="field"><span class="lbl">2. Сколько гостей</span>
-      <div class="weight">
-        <button type="button" class="step" data-w="-1" aria-label="Меньше">−</button>
-        <div class="wval"><b id="wv">6</b> чел.<small id="wp">≈ 2 кг мяса</small></div>
-        <button type="button" class="step" data-w="1" aria-label="Больше">+</button>
-      </div>
-      <input type="range" id="wr" min="2" max="40" step="1" value="6" aria-label="Количество гостей"></div>
-    <div class="field"><span class="lbl">3. Мясо</span>
-      <div class="fills" id="fills"></div></div>
-    <div class="field two">
-      <label><span class="lbl">4. Пожелания</span><input id="txt" maxlength="60" placeholder="Например: с лавашом и соусами"></label>
-      <label><span class="lbl">5. Дата</span><input id="date" type="date"></label>
-    </div>
-    <div class="estimate"><span>Ориентировочно</span><b id="est">—</b></div>
-    <button type="button" class="primary" id="bSend">Отправить заявку в WhatsApp</button>
-    <p class="hint">Цена примерная, точную подтвердим в WhatsApp.</p>
-  </section>
 
   <section class="contacts" id="contacts">
     <h2 class="sec"><span>Контакты</span></h2>
@@ -106,7 +78,6 @@
 <nav class="tabbar" id="tabbar">
   <a href="#top" class="on" data-t="top"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Меню</span></a>
   <a href="#fav" data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Избранное</span></a>
-  <a href="#builder" data-t="builder"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-6h14v6M7 14v-3h10v3M12 11V8"/><circle cx="12" cy="6" r="1.6"/></svg><span>На компанию</span></a>
   <a href="#contacts" data-t="contacts"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Контакты</span></a>
   <a href="#cart" data-t="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Корзина</span><b id="tabN" hidden>0</b></a>
 </nav>
@@ -122,7 +93,7 @@
       <div class="f"><span class="lbl">Получение</span>
         <div class="seg" id="get"><button class="on" data-v="pickup">Самовывоз</button><button data-v="delivery">Доставка</button></div></div>
       <label class="f" id="addrF" hidden><span class="lbl">Адрес</span><input id="addr" placeholder="Улица, дом"></label>
-      <label class="f"><span class="lbl">Пожелания</span><textarea id="note" rows="2" placeholder="Время, упаковка, открытка"></textarea></label>
+      <label class="f"><span class="lbl">Пожелания</span><textarea id="note" rows="2" placeholder="Например: без лука, к 14:00"></textarea></label>
       <div class="total"><span>Итого</span><b id="total">0 ₽</b></div>
       <button class="primary" id="send">Отправить заказ в WhatsApp</button>
     </div>

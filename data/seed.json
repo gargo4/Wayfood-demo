@@ -1,40 +1,30 @@
 {
  "categories": [
   {
-   "id": "shashlyk",
-   "name": "Шашлык",
-   "icon": "🥩"
+   "id": "hot",
+   "name": "Горячее",
+   "icon": ""
   },
   {
-   "id": "grill",
-   "name": "Гриль",
-   "icon": "🔥"
-  },
-  {
-   "id": "chicken",
-   "name": "Курица",
-   "icon": "🍗"
-  },
-  {
-   "id": "street",
-   "name": "Шаурма и бургеры",
-   "icon": "🌯"
+   "id": "fast",
+   "name": "Фастфуд",
+   "icon": ""
   },
   {
    "id": "pizza",
    "name": "Пицца",
-   "icon": "🍕"
+   "icon": ""
   },
   {
    "id": "sides",
-   "name": "Гарниры",
-   "icon": "🍟"
+   "name": "Закуски",
+   "icon": ""
   }
  ],
  "products": [
   {
    "id": "p1",
-   "cat": "shashlyk",
+   "cat": "hot",
    "name": "Шашлык из баранины",
    "price": 690,
    "img": "/img/shashlyk.jpg",
@@ -46,7 +36,7 @@
   },
   {
    "id": "p2",
-   "cat": "shashlyk",
+   "cat": "hot",
    "name": "Курица на мангале",
    "price": 520,
    "img": "/img/kuritsa-mangal.jpg",
@@ -58,7 +48,7 @@
   },
   {
    "id": "p3",
-   "cat": "grill",
+   "cat": "hot",
    "name": "Стейк из говядины",
    "price": 1490,
    "img": "/img/steak.jpg",
@@ -70,7 +60,7 @@
   },
   {
    "id": "p4",
-   "cat": "chicken",
+   "cat": "fast",
    "name": "Курица в панировке",
    "price": 450,
    "img": "/img/kuritsa-panir.jpg",
@@ -82,7 +72,7 @@
   },
   {
    "id": "p5",
-   "cat": "street",
+   "cat": "fast",
    "name": "Шаурма с курицей",
    "price": 350,
    "img": "/img/shaurma.jpg",
@@ -94,7 +84,7 @@
   },
   {
    "id": "p6",
-   "cat": "street",
+   "cat": "fast",
    "name": "Бургер WayFood",
    "price": 490,
    "img": "/img/burger.jpg",
@@ -132,11 +122,11 @@
  "banners": [
   {
    "label": "",
-   "title": "Шашлык из баранины",
-   "text": "Жарим на углях при вас — горячим к столу.",
+   "title": "Добро пожаловать в WayFood",
+   "text": "Горячее, бургеры и пицца — в зале, с собой или с доставкой.",
    "burst": "",
-   "img": "/img/shashlyk.jpg",
-   "product": "p1"
+   "img": "/img/burger.jpg",
+   "product": "p6"
   },
   {
    "label": "",
@@ -148,11 +138,11 @@
   },
   {
    "label": "",
-   "title": "Бургер WayFood",
-   "text": "Сочная говяжья котлета и чеддер.",
+   "title": "Пицца «Ассорти»",
+   "text": "Большая, на всю компанию.",
    "burst": "",
-   "img": "/img/burger.jpg",
-   "product": "p6"
+   "img": "/img/pizza.jpg",
+   "product": "p7"
   }
  ]
 }
